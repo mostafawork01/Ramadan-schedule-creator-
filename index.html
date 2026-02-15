@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramadan Schedule - MUST Dentistry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --text-color: #1c1e21;
+            --border-color: #dadde1;
+            
+            --lec-accent: #198754; 
+            --lab-accent: #0d6efd; 
+            --elec-accent: #fd7e14; 
+            --act-accent: #6f42c1; 
+
+            --event-lec-bg: #d1e7dd; --event-lec-text: #0f5132;
+            --event-lab-bg: #cfe2ff; --event-lab-text: #084298;
+            
+            --input-bg: #f8f9fa;
+            --primary-btn: #1a73e8;
+            --download-btn: #2c3e50;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #18191a;
+            --card-bg: #242526;
+            --text-color: #e4e6eb;
+            --border-color: #3e4042;
+            --event-lec-bg: #0f5132; --event-lec-text: #d1e7dd;
+            --event-lab-bg: #084298; --event-lab-text: #cfe2ff;
+            --input-bg: #3a3b3c;
+            --primary-btn: #4599ff;
+            --download-btn: #aab4be;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 15px;
+            transition: 0.3s;
+        }
+
+        .container { max-width: 800px; margin: 0 auto; padding-bottom: 50px; }
+
+        /* --- Header --- */
+        .header-row {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 20px; background: var(--card-bg); padding: 15px;
+            border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        h1 { font-size: 1.2rem; margin: 0; font-weight: 700; }
+        .sub-title { font-size: 0.8rem; opacity: 0.7; display: block; }
+        .theme-btn {
+            background: var(--input-bg); border: 1px solid var(--border-color);
+            color: var(--text-color); padding: 6px 12px; border-radius: 20px; cursor: pointer;
+        }
+
+        /* --- Instructions (Steps) --- */
+        .steps-box {
+            background: var(--card-bg); padding: 20px; border-radius: 12px;
+            margin-bottom: 25px; border-left: 5px solid var(--primary-btn);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .step { display: flex; align-items: flex-start; margin-bottom: 10px; }
+        .step-num { 
+            background: var(--primary-btn); color: white; width: 24px; height: 24px; 
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; 
+            font-weight: bold; font-size: 0.8rem; margin-left: 10px; flex-shrink: 0;
+        }
+        .step-text { font-size: 0.95rem; line-height: 1.5; }
+
+        /* --- Cards --- */
+        .section-card {
+            background: var(--card-bg); border-radius: 12px; padding: 20px;
+            margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-top: 5px solid #ccc;
+        }
+        .section-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 15px; }
+        
+        .card-lec { border-top-color: var(--lec-accent); } .card-lec .section-title { color: var(--lec-accent); }
+        .card-lab { border-top-color: var(--lab-accent); } .card-lab .section-title { color: var(--lab-accent); }
+        .card-elec { border-top-color: var(--elec-accent); } .card-elec .section-title { color: var(--elec-accent); }
+        .card-act { border-top-color: var(--act-accent); } .card-act .section-title { color: var(--act-accent); }
+
+        .input-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+        .input-group { display: flex; gap: 5px; }
+        input, select {
+            background: var(--input-bg); color: var(--text-color); border: 1px solid var(--border-color);
+            padding: 10px; border-radius: 6px; width: 100%; outline: none; font-size: 0.9rem;
+        }
+        input:disabled { font-weight: bold; opacity: 0.7; }
+
+        /* --- Buttons --- */
+        .btn-container { display: flex; gap: 10px; margin: 30px 0; }
+        .main-btn {
+            flex: 1; padding: 15px; border: none; border-radius: 10px;
+            font-size: 1rem; font-weight: bold; cursor: pointer; color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: 0.2s;
+        }
+        .btn-gen { background-color: var(--primary-btn); }
+        .btn-down { background-color: var(--download-btn); display: none; }
+
+        /* --- 9:16 Story Container --- */
+        .story-preview-container {
+            width: 100%;
+            max-width: 450px; 
+            margin: 0 auto;
+            display: none; 
+        }
+
+        .story-card {
+            aspect-ratio: 9/16;
+            background-color: white; 
+            color: #333; 
+            padding: 20px;
+            border-radius: 0; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+
+        .story-header {
+            text-align: center;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+        .story-logo { font-size: 1.5rem; font-weight: 800; color: var(--primary-btn); }
+        .story-sub { font-size: 0.9rem; color: #666; }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: 40px repeat(6, 1fr);
+            grid-template-rows: 30px repeat(36, 1fr); 
+            height: 100%; 
+            gap: 1px;
+        }
+
+        .s-day { 
+            font-size: 0.7rem; font-weight: bold; text-align: center; 
+            background: #f8f9fa; padding: 5px 0; border-bottom: 1px solid #ddd;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .s-time {
+            grid-column: 1; font-size: 0.6rem; color: #888; text-align: center;
+            border-right: 1px solid #eee; padding-top: 2px;
+        }
+        
+        /* Events inside Story */
+        .s-event {
+            font-size: 0.6rem; padding: 2px; margin: 1px;
+            border-radius: 4px; border-left: 3px solid;
+            display: flex; flex-direction: column; justify-content: center;
+            overflow: hidden; line-height: 1.1;
+        }
+        .s-event strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+        .s-event span { font-size: 0.55rem; opacity: 0.8; margin-top: 2px; display: block; }
+
+        .bg-lec { background: #d1e7dd; color: #0f5132; border-color: #198754; }
+        .bg-lab { background: #cfe2ff; color: #084298; border-color: #0d6efd; }
+
+        .story-footer {
+            text-align: center; font-size: 0.7rem; color: #999;
+            margin-top: 10px; border-top: 1px solid #eee; padding-top: 10px;
+        }
+
+        /* Footer Main */
+        .main-footer { text-align: center; margin-top: 40px; font-size: 0.8rem; opacity: 0.7; }
+        .main-footer a { color: var(--primary-btn); text-decoration: none; font-weight: bold; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-row">
+        <h1>Ramadan Schedule<span class="sub-title">MUST Dentistry 🌙</span></h1>
+        <button class="theme-btn" onclick="toggleTheme()">🌗 Mode</button>
+    </div>
+
+    <div class="steps-box">
+        <h3 style="margin-top:0; margin-bottom:15px;">خطوات بسيطة لجدولك:</h3>
+        <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-text">أدخل مواعيد موادك الأساسية والاختيارية في الخانات بالأسفل.</div>
+        </div>
+        <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-text">اضغط زر <strong>"عرض الجدول"</strong> ليقوم الموقع بترتيبها لنظام رمضان.</div>
+        </div>
+        <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-text">سيظهر الجدول بتصميم طولي (9:16). اضغط <strong>"تنزيل الصورة"</strong> واحفظها.</div>
+        </div>
+    </div>
+
+    <div id="sections-container"></div>
+
+    <div class="btn-container">
+        <button class="main-btn btn-gen" onclick="generateStory()">عرض الجدول (Generate)</button>
+        <button class="main-btn btn-down" id="dlBtn" onclick="downloadStory()">📥 تنزيل الصورة (HD)</button>
+    </div>
+
+    <div class="story-preview-container" id="storyPreview">
+        <div class="story-card" id="storyCard">
+            <div class="story-header">
+                <div class="story-logo">MUST Dentistry</div>
+                <div class="story-sub">Ramadan Schedule 2025/2026</div>
+            </div>
+            
+            <div class="calendar-grid" id="storyGrid">
+                </div>
+
+            <div class="story-footer">
+                Developed by Mustafa Ahmed | +201004721139
+            </div>
+        </div>
+    </div>
+
+    <div class="main-footer">
+        Developed by <strong>Mustafa Ahmed</strong><br>
+        Support / للتواصل: <a href="tel:+201004721139">+201004721139</a>
+    </div>
+</div>
+
+<script>
+    // --- Config ---
+    const sections = [
+        { title: '1. Basic Lectures (محاضرات)', class: 'card-lec', items: [
+            { name: "Anatomy", type: "lec", fixed: true },
+            { name: "Physiology", type: "lec", fixed: true },
+            { name: "Biochemistry", type: "lec", fixed: true },
+            { name: "Histology", type: "lec", fixed: true },
+            { name: "Dentition", type: "lec", fixed: true }
+        ]},
+        { title: '2. Basic Labs (سكاشن)', class: 'card-lab', items: [
+            { name: "Anatomy Lab", type: "lab", fixed: true },
+            { name: "Biochemistry Lab", type: "lab", fixed: true },
+            { name: "Histology Lab", type: "lab", fixed: true },
+            { name: "Dentition Lab", type: "lab", fixed: true }
+        ]},
+        { title: '3. Electives (اختياري)', class: 'card-elec', items: [
+            { name: "", placeholder: "Elective 1", type: "lec", isElec: true },
+            { name: "", placeholder: "Elective 2", type: "lec", isElec: true }
+        ]},
+        { title: '4. Activity (ACT)', class: 'card-act', items: [
+            { name: "", placeholder: "Activity", type: "act", isAct: true }
+        ]}
+    ];
+
+    const timeMap = { "09:00":0, "10:00":40, "11:00":80, "12:00":120, "13:00":160, "14:00":200, "15:00":240, "16:00":280 };
+    const daysMap = { "Sat":2, "Sun":3, "Mon":4, "Tue":5, "Wed":6, "Thu":7 };
+
+    // --- Helper: Format Time ---
+    function formatTime(minutes) {
+        let h = 9 + Math.floor(minutes / 60);
+        let m = minutes % 60;
+        if (h > 12) h -= 12;
+        return `${h}:${m.toString().padStart(2, '0')}`;
+    }
+
+    // --- Render Inputs ---
+    function init() {
+        const cont = document.getElementById('sections-container');
+        sections.forEach(sec => {
+            const card = document.createElement('div');
+            card.className = `section-card ${sec.class}`;
+            card.innerHTML = `<div class="section-title">${sec.title}</div><div class="input-grid"></div>`;
+            const grid = card.querySelector('.input-grid');
+            
+            sec.items.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'input-group';
+                
+                let inputHTML = '';
+                if(item.fixed) inputHTML = `<input class="sub-name" value="${item.name}" disabled data-type="${item.type}">`;
+                else inputHTML = `<input class="sub-name" placeholder="${item.placeholder}" data-type="${item.type}" data-act="${item.isAct||false}" data-elec="${item.isElec||false}">`;
+                
+                div.innerHTML = `
+                    ${inputHTML}
+                    <select class="sub-day"><option value="">Day</option><option value="Sat">Sat</option><option value="Sun">Sun</option><option value="Mon">Mon</option><option value="Tue">Tue</option><option value="Wed">Wed</option><option value="Thu">Thu</option></select>
+                    <select class="sub-time"><option value="">Time</option><option value="09:00">9:00</option><option value="10:00">10:00</option><option value="11:00">11:00</option><option value="12:00">12:00</option><option value="13:00">1:00</option><option value="14:00">2:00</option><option value="15:00">3:00</option><option value="16:00">4:00</option></select>
+                `;
+                grid.appendChild(div);
+            });
+            cont.appendChild(card);
+        });
+    }
+
+    // --- Generate 9:16 Story Grid ---
+    function generateStory() {
+        const grid = document.getElementById('storyGrid');
+        const preview = document.getElementById('storyPreview');
+        const dlBtn = document.getElementById('dlBtn');
+        
+        // Clear & Build Structure
+        grid.innerHTML = `<div class="s-time"></div><div class="s-day">Sat</div><div class="s-day">Sun</div><div class="s-day">Mon</div><div class="s-day">Tue</div><div class="s-day">Wed</div><div class="s-day">Thu</div>`;
+        
+        // Time Column & Grid Lines
+        const times = ["9:00", "9:40", "10:20", "11:00", "11:40", "12:20", "1:00", "1:40", "2:20", "3:00"];
+        let r = 2;
+        for(let i=0; i<times.length-1; i++) {
+            const t = document.createElement('div');
+            t.className = 's-time'; t.innerText = times[i];
+            t.style.gridRow = `${r} / span 4`;
+            grid.appendChild(t);
+            // Cells
+            for(let c=2; c<=7; c++){
+                const cell = document.createElement('div');
+                cell.style.borderRight = "1px solid #f0f0f0";
+                cell.style.borderBottom = (i===times.length-2) ? "none" : "1px solid #f8f8f8"; 
+                cell.style.gridArea = `${r} / ${c} / span 4 / auto`;
+                grid.appendChild(cell);
+            }
+            r+=4;
+        }
+
+        // Fill Data
+        let hasData = false;
+        document.querySelectorAll('.input-group').forEach(grp => {
+            const nameIn = grp.querySelector('.sub-name');
+            const day = grp.querySelector('.sub-day').value;
+            const time = grp.querySelector('.sub-time').value;
+            let name = nameIn.value || nameIn.placeholder;
+            
+            if(!day || !time || (!nameIn.value && !nameIn.disabled)) return;
+            
+            hasData = true;
+            const type = nameIn.dataset.type;
+            const isAct = nameIn.dataset.act === "true";
+            const isElec = nameIn.dataset.elec === "true";
+
+            // Logic
+            let dur = 40;
+            if(type === 'lab') dur = name.toLowerCase().includes('histology') ? 40 : 80;
+            else if(type === 'lec') dur = (name.toLowerCase().includes('dentition') || isElec) ? 80 : 40;
+            else if(isAct) dur = 80;
+
+            const startMin = timeMap[time];
+            const startRow = 2 + (startMin/10);
+            const span = dur/10;
+            const col = daysMap[day];
+
+            const div = document.createElement('div');
+            div.className = `s-event ${(type==='lab'||isAct)?'bg-lab':'bg-lec'}`;
+            div.style.gridArea = `${startRow} / ${col} / span ${span} / auto`;
+            
+            // Format Time Range
+            const tStart = formatTime(startMin);
+            const tEnd = formatTime(startMin + dur);
+
+            div.innerHTML = `<strong>${name}</strong><span>${tStart} - ${tEnd}</span>`;
+            grid.appendChild(div);
+        });
+
+        preview.style.display = 'block';
+        if(hasData) {
+            preview.scrollIntoView({behavior:"smooth"});
+            dlBtn.style.display = 'block';
+        }
+    }
+
+    function downloadStory() {
+        const element = document.getElementById('storyCard');
+        html2canvas(element, { scale: 3, useCORS: true }).then(canvas => {
+            const link = document.createElement('a');
+            link.download = 'MUST-Ramadan-Schedule.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        });
+    }
+
+    function toggleTheme() {
+        const b = document.body;
+        b.setAttribute('data-theme', b.getAttribute('data-theme')==='dark'?'light':'dark');
+    }
+
+    init();
+</script>
+
+</body>
+</html>
